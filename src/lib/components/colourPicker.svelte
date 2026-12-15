@@ -1,21 +1,10 @@
 <script lang="ts">
+	import { colourOptions } from '$lib/colours';
+
 	export let value: string = '';
-	export const options = [
-		{ code: '#00467F', name: 'Dark blue' },
-		{ code: '#000000', name: 'Black' },
-		{ code: '#4A4A4C', name: 'Body Grey' },
-		{ code: '#8D9091', name: 'Silver' },
-		{ code: '#A71930', name: 'Arts' },
-		{ code: '#7D0063', name: 'Business School' },
-		{ code: '#D2492A', name: 'Creative Arts and Industries' },
-		{ code: '#55A51C', name: 'Education and Social Work' },
-		{ code: '#4F2D7F', name: 'Engineering' },
-		{ code: '#005B82', name: 'Auckland Law School' },
-		{ code: '#00877C', name: 'Medical Health Sciences' },
-		{ code: '#0039A6', name: 'Science' },
-		{ code: '#BA4482', name: 'Auckland Bioengineering Institute' },
-		{ code: '#006990', name: 'Liggins Institute' }
-	];
+
+	// Presets come from the PUBLIC_ICON_COLOURS environment variable, if set
+	const options = colourOptions();
 
 	const select = (c: string) => {
 		value = c;

@@ -17,6 +17,12 @@ resource "aws_elastic_beanstalk_environment" "beanstalk_env" {
   }
 
   setting {
+    namespace = "aws:elasticbeanstalk:application:environment"
+    name      = "PUBLIC_ICON_COLOURS"
+    value     = var.icon_colours
+  }
+
+  setting {
     namespace = "aws:elasticbeanstalk:environment"
     name      = "EnvironmentType"
     value     = "SingleInstance"

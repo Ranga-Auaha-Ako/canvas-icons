@@ -1,9 +1,13 @@
 import { persisted } from 'svelte-local-storage-store';
+import { env } from '$env/dynamic/public';
 
 // Utility function to prefix persisted localstorage keys
 const pf = (k: string) => `iconConfig-v2-${k}`;
 
-export const colour = persisted(pf('colour'), '#000000');
+export const colour = persisted(
+	pf('colour'),
+	env.PUBLIC_ICON_COLOURS?.split(',')?.[0].split(':')?.[0] ?? '#000000'
+);
 
 export const iconMargin = persisted(pf('iconMargin'), 0);
 export const iconPadding = persisted(pf('iconPadding'), 0);

@@ -23,6 +23,34 @@ Because the icons are hosted with serverless architecture ([AWS Lambda](https://
 
 Icons are hosted using a separate stack from the repository at [Ranga-Auaha-Ako/canvas-icons-library](https://github.com/Ranga-Auaha-Ako/canvas-icons-library). This repository handles the bundling and generation of icon fonts, optimisation of icon assets, and houses the lambda script for transforming them in production.
 
+# Configuration
+
+The following environment variables are read at runtime, so they can be changed without rebuilding the app:
+
+| Variable              | Description                                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_ASSET_HOST`   | The host serving the icon library, eg `https://assets.canvasicons.auckland.ac.nz`.                                                                    |
+| `PUBLIC_TEST_ENV`     | Set to `true` to mark the deployment as a development environment.                                                                                    |
+| `PUBLIC_ICON_COLOURS` | Comma separated list of hex values used as the preset colours in the colour picker. Leave unset to use the built in University of Auckland presets.   |
+
+## Preset icon colours
+
+`PUBLIC_ICON_COLOURS` takes a comma separated list of hex values:
+
+```bash
+PUBLIC_ICON_COLOURS="#00467F,#000000,#A71930"
+```
+
+Each value can optionally be followed by `:Name` to set the tooltip shown when hovering the swatch:
+
+```bash
+PUBLIC_ICON_COLOURS="#00467F:Dark blue,#000000:Black,#A71930:Arts"
+```
+
+Shorthand (`#04F`) and unprefixed (`00467F`) hex values are accepted, and any value that isn't a valid hex colour is ignored. If the list is empty or contains no usable colours, the built in presets are used instead.
+
+When deploying with Terraform, set this through the `icon_colours` variable in `deployment/variables.tf`.
+
 # Developing
 
 First, install [yarn](https://yarnpkg.com/) on your operating system of choice.

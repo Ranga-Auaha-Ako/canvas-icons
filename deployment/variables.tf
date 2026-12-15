@@ -8,6 +8,12 @@ variable "asset_host_staging" {
   default = "https://assets.canvasicons.auckland.ac.nz"
 }
 
+variable "icon_colours" {
+  description = "Comma separated hex values offered as preset icon colours, eg \"#00467F,#000000\". Each may be suffixed with \":Name\" to label the swatch. Leave empty to use the built in presets."
+  type        = string
+  default     = ""
+}
+
 variable "aws_region" {
   description = "What AWS region to build to?"
   type        = string
